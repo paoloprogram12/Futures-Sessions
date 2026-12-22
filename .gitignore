@@ -1,0 +1,14 @@
+# Raw prices and the database stay on this computer
+data/
+*.csv
+*.zst
+*.duckdb
+*.duckdb.wal
+
+# API keys
+.env
+
+# Python and Mac files
+.venv/
+__pycache__/
+.DS_Store
