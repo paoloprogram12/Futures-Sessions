@@ -32,6 +32,59 @@ This creates `nq.duckdb`, a database with one table called `bars`.
 
 Raw prices aren't included in this repo.
 
+## Run a question
+
+Each question is a SQL file in `sql/`. To run one:
+
+```bash
+python scripts/run_query.py sql/q1_london_open.sql
+```
+
+## Browse the data
+
+DuckDB has a built-in viewer that opens in your browser. From the project folder:
+
+```bash
+source .venv/bin/activate
+python -c "import duckdb; con = duckdb.connect('nq.duckdb'); con.sql('CALL start_ui()'); input('Viewer running. Press Enter to stop.')"
+```
+
+It opens at `localhost:4213`. The first time, it needs internet to download the viewer. Press Enter in the terminal to close it.
+
+In the viewer:
+
+1. Click **Notebooks**, then **+** to start a new notebook.
+2. In the top right of a cell, change the dropdown from **memory** to **nq**, so the cell can see the `bars` table.
+3. Paste a query and click **▷** to run it.
+4. Click any column under `bars` in the bottom left for quick stats.
+
+Starter queries:
+
+```sql
+-- The last 50 minutes
+SELECT time_ny, session, symbol, open, high, low, close, volume
+FROM bars
+ORDER BY time_utc DESC
+LIMIT 50;
+
+-- One full day
+SELECT time_ny, session, open, high, low, close, volume
+FROM bars
+WHERE trading_day = '2026-12-18'
+ORDER BY time_utc;
+
+-- The big one-minute jumps the loader flagged
+SELECT time_ny, symbol, open, close
+FROM bars
+WHERE big_jump;
+
+-- Highest and lowest price each year
+SELECT year(trading_day) AS year, min(low) AS lowest, max(high) AS highest
+FROM bars
+GROUP BY 1
+ORDER BY 1;
+```
+
 ## Folders
 
 - `data/`: raw price files, kept off GitHub
