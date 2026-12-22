@@ -22,10 +22,10 @@ pip install -r requirements.txt
 
 ## Load the data
 
-Put the Databento CSV (NQ, `ohlcv-1m`) in `data/`, then run this from the project folder:
+Unzip the Databento files (NQ, `ohlcv-1m`) into `data/`, then run this from the project folder:
 
 ```bash
-python scripts/load_data.py data/your_file.csv
+python scripts/load_data.py data
 ```
 
 This creates `nq.duckdb`, a database with one table called `bars`.
